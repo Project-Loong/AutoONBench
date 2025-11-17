@@ -1,0 +1,44 @@
+# Optical Network Maintenance Guide
+
+## 1. Network Topology
+
+The optical network comprises two independent point-to-point links, each constructed as a sequential chain of optical amplifiers (OAs) and optical fiber spans. The network topology can be represented as follows:
+
+- **Shanghai to Hangzhou link information**:  
+  SH_Tx → OA1 → Fiber1 → OA2 → Fiber2 → OA3 → Fiber3 → OA4 → Fiber4 → OA5 → HZ_Rx
+
+- **Shanghai to Nanjing link information**:  
+  SH_Tx → OA6 → Fiber5 → OA7 → Fiber6 → OA8 → Fiber7 → OA9 → NJ_Rx
+
+**Legend:**
+- **Tx**: Transmitter  
+- **Rx**: Receiver  
+- **OA1–OA5 / OA6–OA9**: Optical amplifiers (OAs), arranged sequentially on each link  
+- **Fiber1–Fiber4 / Fiber5–Fiber7**: Optical fiber spans between amplifiers  
+- **SH**: Shanghai  
+- **HZ**: Hangzhou  
+- **NJ**: Nanjing
+ SH_Tx , HZ_Rx, and NJ_Rx are three Optical Transport Network (OTN) sites
+
+## 2. Network Maintenance Workflow
+  This network maintenance workflow outlines the standard procedure for conducting optical fiber cutover tasks.
+
+  **Step 1:** Identify which link the fiber scheduled for cutover belongs to:  
+  - Fiber1–Fiber4 are part of the Shanghai to Hangzhou link, the affected OTN sites are **SH_Tx** and **HZ_Rx**.  
+  - Fiber5–Fiber7 are part of the Shanghai to Nanjing link, the affected OTN sites are **SH_Tx** and **NJ_Rx**.  
+    Proceed only with the OTN sites relevant to the selected link.
+
+  **Step 2:** Use the appropriate notification tool to inform the identified OTN sites in Step 1 that will be impacted by the upcoming cutover operation. Notification of unrelated OTN sites is **NOT** required.
+
+  **Step 3:** Query the attenuation of the target fiber using the appropriate tool. The result is the current attenuation of the selected fiber.  
+
+  **Step 4:** Utilize the appropriate tool to communicate with the engineers to coordinate the commencement of the fiber cutover operation.
+
+  **Step 5:** After the cutover is completed, repeat Step 3 to calculate the attenuation (after cutover).
+  Compare the attenuation values before and after the cutover.  
+  - If the attenuation difference is greater than 3 dB, output that further manual investigation and processing are required.
+
+  **Step 6:** If the attenuation difference is less than or equal to 3 dB, query the Q-factor at the Rx site.  
+  - If the Q-factor is above 10 dB, the cutover is considered successful.  
+  - If the Q-factor is 10 dB or below, output that further manual analysis and action are required.
+  

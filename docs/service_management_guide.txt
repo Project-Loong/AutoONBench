@@ -1,0 +1,24 @@
+# Optical Network Service Management Operation Guide
+
+## 1. Service Establishment:
+   First, determine the approprate modulation formats and channels for all services. Then add them one by one according to the following steps:
+   - Step 1: Use transmission quality estimation tool to evaluate signal quality: If SNR is above the threshold, proceed with wavelength provisioning; otherwise, return evaluation results and ALARM user that service establishment is incomplete
+   - Step 2: Configure transceiver (pairs) and add wavelength at the specified channel
+   - Step 3: Optimize launch optical power of the transceivers
+   - Step 4: Verify end-to-end Q-factor.
+
+## 2. Service Termination Process
+   Remove the services one by one according to the following steps:
+   - Step 1: Remove specified channel through transceiver controller (Ensure the channel index is correct!)
+   - Step 2: Return terminated service channel information to user
+
+## 3. Key Parameters
+   - Signal Rate: QPSK signal rate is 200Gbps, 16QAM signal rate is 400Gbps
+   - SNR Threshold: QPSK signal threshold is 6.3dB, 16QAM signal threshold is 12.5dB
+   - Q-factor Requirements: Greater than 7dB is normal, less than 7dB but greater than 6dB triggers ALARM: low margin.
+   - Valid Channel Range: 1-40
+
+## 4. Precautions
+   - Choose approprate modulation formats and channels
+   - Path capacity must be checked before adding new services
+   - Record all operation logs

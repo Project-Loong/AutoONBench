@@ -1,0 +1,70 @@
+# Optical Network Failure Handling Guide
+
+## 1. Network Topology
+   The optical network consists of a point-to-point link structured as a sequential chain of optical amplifiers (OAs) and optical fibers. The typical topology is illustrated as follows:
+      Tx → OA1 → Fiber1 → OA2 → Fiber2 → OA3 → Fiber3 → OA4 → Fiber4 → OA5 → Rx
+   Where:
+   - **Tx**: Transmitter
+   - **OA1–OA5**: Optical Amplifiers in sequence
+   - **Fiber1–Fiber4**: Fiber spans between amplifiers
+   - **Rx**: Receiver
+
+## 2. Failure Handling Workflow
+   To accurately identify and localize failures in the optical network, you must first determine whether the failure is a hard failure or a soft failure. This classification is based on the Q-factor measurement at the receiver, as described in Step 0 below.
+
+   Step 0. Query the Q-factor at the receiver (Rx). 
+      - Use the appropriate tool to query the Q-factor at the receiver.
+      - If the Q-factor is below 2 dB, classify this as a **hard failure**.
+      - If the Q-factor is between 2 dB and 7 dB (inclusive), classify this as a **soft failure**.
+
+   # For soft failures, continue to follow these steps:
+   Step 1. For each optical amplifier (OA), query both input power and output power. 
+   - Use the tool to query the input power and output power of each OA.
+   - Calculate the real gain of each OA and the real attenuation of each fiber using the measured values, following the "Parameter Calculation Method" described below.
+
+   Step 2. Compare the calculated real gains of all OAs to their standard gains, and compare the real attenuations of all fibers to their standard values.
+      - The standard values can be obtained through the corresponding tool.
+      - If any deviation exceeds 3 dB for a particular device (OA or fiber), identify this device as malfunctioning and localize the failure accordingly.
+
+   Step 3. If all gains and attenuations are within 3 dB of the standard values, check the input power at the receiver (Rx).
+      - If the input power at Rx is above -20 dBm and the Q-factor remains below 7 dB, conclude that the receiver itself is malfunctioning.
+
+   # For hard failures, continue to follow these detailed steps to accurately diagnose and localize the fault:
+
+   **Step 1: Check the Output Power of the Transmitter (Tx)**
+   - Query the output power of the transmitter (Tx).
+   - If the Tx output power is **below -20 dBm**, conclude that the transmitter is malfunctioning and identify this as the root cause.
+   - If the Tx output power is **above -20 dBm**, continue to the next step.
+
+   **Step 2: Examine Each Optical Amplifier (OA) from Tx to Rx**
+   - For every optical amplifier (OA1 to OA5), use the appropriate tool to query both the input power and the output power.
+   - If either the **input power** or **output power** of any OA is **below -20 dBm**, this indicates a power loss at that OA.
+   - Identify the first OA (in the sequence from Tx toward Rx) where such a power loss occurs.
+
+   **Step 3: Determine and Localize the Cause of the Failure**
+   - For the first OA exhibiting power loss:
+     - If **both the input and output power** of this OA are below -20 dBm, localize a fiber cut to the fiber immediately preceding this OA. Specify which fiber has the fiber cut (e.g. Fiber2).
+     - If **only the output power** of this OA is below -20 dBm (while input power is not), then this OA itself is malfunctioning. Specify which OA is malfunctioning (e.g. OA2).
+
+   **Step 4: Consider the Receiver (Rx)**
+   - If all OAs have both input and output power above -20 dBm (i.e., no power loss is found along the path), then infer that the receiver (Rx) is malfunctioning.
+
+   Please follow these steps sequentially and use the measured data to inform your failure diagnosis.
+
+## 3. Parameter Calculation Method
+   The real gains of all OAs are calculated as follows:
+   - Real_gain(OA1) = Output_power(OA1) - Input_power(OA1)
+   - Real_gain(OA2) = Output_power(OA2) - Input_power(OA2)
+   - Real_gain(OA3) = Output_power(OA3) - Input_power(OA3)
+   - Real_gain(OA4) = Output_power(OA4) - Input_power(OA4)
+   - Real_gain(OA5) = Output_power(OA5) - Input_power(OA5)
+
+   The real attenuations of all Fibers are calculated as follows:
+   - Real_att(Fiber1) = Output_power(OA1) - Input_power(OA2)
+   - Real_att(Fiber2) = Output_power(OA2) - Input_power(OA3)
+   - Real_att(Fiber3) = Output_power(OA3) - Input_power(OA4)
+   - Real_att(Fiber4) = Output_power(OA4) - Input_power(OA5)
+
+   The output power of Tx equals the input power of OA1.
+   The input power of Rx equals the output power of OA5.
+   The input power of Rx does not need to 

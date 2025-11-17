@@ -1,0 +1,12 @@
+# Optical Network Optimization Guide
+
+## 1. Optimization Objective：
+Maximize the end-to-end Q-factor of 5 signals in 5 channels. These signals are transmitted along a link, whose configuration is [EDFA1, FiberA, EDFA2, FiberB, EDFA3, EDFA4, FiberC, EDFA5, FiberD, EDFA6]. 
+
+## 2. Optimization Parameters：
+A setting list that includes:
+  - Gain of 6 optical amplifiers (EDFAs)
+  - Gain tilt of 6 optical amplifiers (EDFAs)
+
+## 3. Optimization Process
+The optimization process should minimize Q-factor degradation as much as possible and reduce the number of optimization steps. Do not allow the Q-factor of any channel to drop below 9 dB.

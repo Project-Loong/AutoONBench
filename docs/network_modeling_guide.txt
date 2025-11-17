@@ -1,0 +1,12 @@
+# Optical Network Modeling Guide
+
+## 1. Modeling Objective：
+Precisely estimate the end-to-end Q-factor of 5 signals in 5 channels. These signals are transmitted along a link, whose configuration is [EDFA1, FiberA, EDFA2, FiberB, EDFA3, EDFA4, FiberC, EDFA5, FiberD, EDFA6]. 
+
+## 2. Input Parameters：
+A setting list that includes:
+  - Gain of 6 optical amplifiers (EDFAs)
+  - Gain tilt of 6 optical amplifiers (EDFAs)
+
+## 3. Output Parameters:
+A list that includes the 5 Q-factors of 5 signals.

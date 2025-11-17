@@ -1,0 +1,64 @@
+# AutoONBench configuration file
+
+# Agent configuration
+agent:
+  model:
+    provider: "openai"  # or "anthropic", "local" etc.
+    model_name: "gpt-4o"
+    temperature: 0.0
+    api_key: "${OPENAI_API_KEY}"  # read from environment variable
+  
+  # Agent configuration for each task type
+  service_management:
+    state_modifier: "You are an expert of optical network service management. You are responsible for establishing and terminating optical network services. You need to follow the given workflow and call appropriate tools to complete tasks such as adding or removing wavelengths between nodes."   # You can conveniently modify the system prompt here
+    debug: false
+  
+  network_maintenance:
+    state_modifier: ""  # Or provide an empty string to use default value
+    debug: false
+  
+  failure_handling:
+    state_modifier: ""
+    debug: false
+  
+  network_optimization:
+    state_modifier: ""
+    debug: false
+  
+  network_modeling:
+    state_modifier: ""
+    debug: false
+
+# Judge configuration
+judge:
+  model:
+    provider: "openai"
+    model_name: "gpt-4o"
+    temperature: 0.0
+    api_key: "${OPENAI_API_KEY}"
+  
+  judge_prompt: ""  # use default value
+  pass_threshold: 60.0  # pass threshold (score)
+
+# Benchmark configuration
+benchmark:
+  # task types to run (if empty, run all types)
+  task_types:
+    - "service_management"
+    - "network_maintenance"
+    - "failure_handling"
+    - "network_optimization"
+    - "network_modeling"
+  
+  # output configuration
+  output:
+    results_dir: "results"
+    report_format: "json"  # "json" or "html"
+
+# tools configuration
+tools:
+  # specific configuration for each tool can be added here
+  rag_directory: "./docs"  # RAG document directory path
+  model_directory: "./dataset"  # Neural network model directory path
+  dataset_path: "./dataset/field_trial_dataset.npz"  # Dataset file path for network modeling
+
