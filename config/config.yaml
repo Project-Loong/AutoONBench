@@ -3,10 +3,13 @@
 # Agent configuration
 agent:
   model:
-    provider: "openai"  # or "anthropic", "local" etc.
+    provider: "openai"  # Supported: "openai", "anthropic", "deepseek", "qwen"
     model_name: "gpt-4o"
     temperature: 0.0
     api_key: "${OPENAI_API_KEY}"  # read from environment variable
+    # For deepseek: uses ARK_API_KEY environment variable automatically
+    # For qwen: uses DASHSCOPE_API_KEY environment variable automatically
+    # base_url: null  # Optional: override base_url (auto-set for deepseek/qwen)
   
   # Agent configuration for each task type
   service_management:
@@ -32,10 +35,12 @@ agent:
 # Judge configuration
 judge:
   model:
-    provider: "openai"
+    provider: "openai"  # Supported: "openai", "anthropic", "deepseek", "qwen"
     model_name: "gpt-4o"
     temperature: 0.0
     api_key: "${OPENAI_API_KEY}"
+    # For deepseek: uses ARK_API_KEY environment variable automatically
+    # For qwen: uses DASHSCOPE_API_KEY environment variable automatically
   
   judge_prompt: ""  # use default value
   pass_threshold: 60.0  # pass threshold (score)

@@ -109,9 +109,17 @@ pip install -r requirements.txt
 
 4. **Set up environment variables**:
 ```bash
+# For OpenAI
 export OPENAI_API_KEY="your_openai_api_key_here"
-# or
+
+# For Anthropic
 export ANTHROPIC_API_KEY="your_anthropic_api_key_here"
+
+# For DeepSeek (via ARK)
+export ARK_API_KEY="your_ark_api_key_here"
+
+# For Qwen (via DashScope)
+export DASHSCOPE_API_KEY="your_dashscope_api_key_here"
 ```
 
 5. **Configure the benchmark**:
@@ -124,7 +132,11 @@ export ANTHROPIC_API_KEY="your_anthropic_api_key_here"
 The benchmark is configured through `config/config.yaml`. Key configuration sections:
 
 ### Agent Configuration
-- **Model settings**: Provider (OpenAI/Anthropic), model name, temperature
+- **Model settings**: Provider (OpenAI/Anthropic/DeepSeek/Qwen), model name, temperature
+  - **OpenAI**: Standard OpenAI models (gpt-4o, gpt-4, etc.)
+  - **Anthropic**: Claude models (claude-3-opus, claude-3-sonnet, etc.)
+  - **DeepSeek**: DeepSeek models via ARK API (e.g., deepseek-v3-241226)
+  - **Qwen**: Qwen models via DashScope API (e.g., qwen-max, qwen-plus)
 - **Task-specific settings**: Custom `state_modifier` (system prompts) and debug flags for each task type
 
 ### Judge Configuration

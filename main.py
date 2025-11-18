@@ -28,6 +28,7 @@ def create_model(model_config: dict):
     model_name = model_config.get("model_name", "gpt-4")
     temperature = model_config.get("temperature", 0.0)
     api_key = model_config.get("api_key", "")
+    base_url = model_config.get("base_url", None)
     
     # Handle environment variables
     if api_key.startswith("${") and api_key.endswith("}"):
@@ -35,19 +36,60 @@ def create_model(model_config: dict):
         api_key = os.getenv(env_var, "")
     
     if provider == "openai":
-        return ChatOpenAI(
-            model=model_name,
-            temperature=temperature,
-            api_key=api_key
-        )
+        kwargs = {
+            "model": model_name,
+            "temperature": temperature,
+            "api_key": api_key
+        }
+        if base_url:
+            kwargs["base_url"] = base_url
+        return ChatOpenAI(**kwargs)
     elif provider == "anthropic":
         return ChatAnthropic(
             model=model_name,
             temperature=temperature,
             api_key=api_key
         )
+    elif provider == "deepseek":
+        # DeepSeek uses OpenAI-compatible API via ARK
+        # Priority: environment variable > config api_key
+        env_key = os.getenv("ARK_API_KEY")
+        final_api_key = env_key if env_key else api_key
+        
+        if not final_api_key or final_api_key.strip() == "":
+            raise ValueError(
+                "DeepSeek API key is missing or empty. Please ensure:\n"
+                "1. Set ARK_API_KEY environment variable: export ARK_API_KEY='your_key'\n"
+                "2. Or provide api_key in config.yaml (can use ${ARK_API_KEY} format)"
+            )
+        
+        return ChatOpenAI(
+            model=model_name,
+            api_key=final_api_key.strip(),
+            base_url="https://ark.cn-beijing.volces.com/api/v3",
+            temperature=temperature
+        )
+    elif provider == "qwen":
+        # Qwen uses OpenAI-compatible API via DashScope
+        # Priority: environment variable > config api_key
+        env_key = os.getenv("DASHSCOPE_API_KEY")
+        final_api_key = env_key if env_key else api_key
+        
+        if not final_api_key or final_api_key.strip() == "":
+            raise ValueError(
+                "Qwen API key is missing or empty. Please ensure:\n"
+                "1. Set DASHSCOPE_API_KEY environment variable: export DASHSCOPE_API_KEY='your_key'\n"
+                "2. Or provide api_key in config.yaml (can use ${DASHSCOPE_API_KEY} format)"
+            )
+        
+        return ChatOpenAI(
+            model=model_name,
+            api_key=final_api_key.strip(),
+            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            temperature=temperature
+        )
     else:
-        raise ValueError(f"Unsupported model provider: {provider}")
+        raise ValueError(f"Unsupported model provider: {provider}. Supported providers: openai, anthropic, deepseek, qwen")
 
 
 def main():
